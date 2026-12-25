@@ -7,14 +7,14 @@ tags: [Project, C++]
 
 ![10m-air-rifle-target](/assets/img/resources/20220620_imgs/10m-air-rifle-target.jpg){: width="450" }
 
-# Stage 1: Target Board Image Retrieval
+## Stage 1: Target Board Image Retrieval
 
 Firstly, the image taken from the camera needed to be cropped and aligned. The program `ImageAlignment.cpp` implemented two methods to achieve this. 
 
 ![input image](/assets/img/resources/20220620_imgs/shot_1.JPG){: width="500" }
 _Image taken from the camera_
 
-## Method 1: ORB Matching
+### Method 1: ORB Matching
 
 For this method, a shot image and a model image are passed as input, as we use the model image to align the image taken from the camera. The process is similar to the paper scanner on a phone, which aligns the document or paper from the image that you have taken based on an existing template.
 
@@ -49,7 +49,7 @@ The warped output image looks like this: All output images are the same size as 
 _Output Image_
 
 
-## Method 2: Shape Detection
+### Method 2: Shape Detection
 
 The second method also finds homography and warps the perspective into the correct shape. But it uses a different method for finding homography, which is shape detection. The reason that I think this approach would work better in this specific application is because a template image is no longer needed. But in order for the first approach to be effective, the template image has to be taken, and any difference between the template image and the actual image can vary due to a lot of reasons (like printing, paper materials, etc.), which results in inconsistent matching results. But for the second approach, the idea is to find a general pattern of shapes in those images, which is pretty straightforward in this case.
 
@@ -76,7 +76,7 @@ The warped output image, again, looks like this. But here, the output image coul
 _Output Image_
 
 
-# Stage 2: Computing the Shooting Score
+## Stage 2: Computing the Shooting Score
 
 The programme in `ShootingScore.cpp` implements the next stage of the project, which is extracting useful information from the processed image and calculating a final score for the user.
 
