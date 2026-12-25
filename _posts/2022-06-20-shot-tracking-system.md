@@ -11,7 +11,7 @@ tags: [Project, C++]
 
 Firstly, the image taken from the camera needed to be cropped and aligned. The program `ImageAlignment.cpp` implemented two methods to achieve this. 
 
-![input image](/assets/img/resources/20220620_imgs/shot_1.JPG){: width="500" }
+![input image](/assets/img/resources/20220620_imgs/shot_1.webp){: width="500" }
 _Image taken from the camera_
 
 ### Method 1: ORB Matching
@@ -20,12 +20,12 @@ For this method, a shot image and a model image are passed as input, as we use t
 
 The method here uses the ORB (Oriented Fast and Rotated Brief) to match descriptors between images taken by the camera and the template image. The algorithm is currently the most robust and accurate one out there.
 
-![reference target board](/assets/img/resources/20220620_imgs/aligned_shot_0.JPG){: width="400" }
+![reference target board](/assets/img/resources/20220620_imgs/aligned_shot_0.webp){: width="400" }
 _Reference Target Image_
 
 Then, a ratio test is performed to obtain only those good matches. The matches are shown as follows: In this case, 35 matches were found ``good_matches.size() = 35``
 
-![good matches](/assets/img/resources/20220620_imgs/good_match_img.png){: width="500" }
+![good matches](/assets/img/resources/20220620_imgs/good_match_img.webp){: width="500" }
 
 Provided we have enough key-point matches and correspondences, we can then compute a homography matrix, which allows us to apply a perspective warp to align the images.
 
@@ -45,7 +45,7 @@ cv::warpPerspective(input_img, warped_img, homography, reference_img.size());
 
 The warped output image looks like this: All output images are the same size as the template image, which is `1080x1080px`. Then we can pass it down to the next stage.
 
-![output image](/assets/img/resources/20220620_imgs/warped_img.png){: width="400" }
+![output image](/assets/img/resources/20220620_imgs/warped_img.webp){: width="400" }
 _Output Image_
 
 
@@ -57,7 +57,7 @@ The current implementation uses `approxPolyDP()` to find polygons from the image
 
 And those are all the square contours we get from the input image:
 
-![input image](/assets/img/resources/20220620_imgs/shot_1.JPG){: width="500" }
+![input image](/assets/img/resources/20220620_imgs/shot_1.webp){: width="500" }
 
 ![shape detection](/assets/img/resources/20220620_imgs/outline.png){: width="500" } 
 _Output Image_
@@ -67,12 +67,12 @@ Contours will get sorted based on their areas, and the square contour with the s
 ![outline selected](/assets/img/resources/20220620_imgs/outline_selected.png){: width="500" }
 _Output Image_
 
-![input image](/assets/img/resources/20220620_imgs/outline_selected_input_img.png){: width="500" }
+![input image](/assets/img/resources/20220620_imgs/outline_selected_input_img.webp){: width="500" }
 _Output Image_
 
 The warped output image, again, looks like this. But here, the output image could have different ratios for height and width, so we rescale them to `1080x1080px` and pass it down to the next stage.
 
-![output image](/assets/img/resources/20220620_imgs/warped_img.png){: width="400" }
+![output image](/assets/img/resources/20220620_imgs/warped_img.webp){: width="400" }
 _Output Image_
 
 
@@ -94,12 +94,12 @@ Then the contour shape detection can be applied on top of the blurred image to e
 >
 > The center of the target is positioned at 0.75 meters above the floor and its total diameter measures 154.4 millimetres. The diameters of the fourth ring is 106.4 millimetres, while the tenth ring measures 10.4 millimetres
 
-![target outline](/assets/img/resources/20220620_imgs/target_circle.png){: width="400" }
+![target outline](/assets/img/resources/20220620_imgs/target_circle.webp){: width="400" }
 _Target Outline_
 
 Now we go on to track where the new shot is by comparing the current image with the image we have taken previously (before the shot). The idea is that the new shot location can be obtained from the difference between the two images. Both images have to get blurred for this method, as any slight change in illumination or viewing angle will get shown as the differences between the two, so noise reduction is important here. A binary image is obtained as the difference between the two, and we can apply an additional dilation algorithm on top of the image for further noise reduction.
 
-![shot contour](/assets/img/resources/20220620_imgs/shot_contour.png){: width="400" }
+![shot contour](/assets/img/resources/20220620_imgs/shot_contour.webp){: width="400" }
 _Shot contour_
 
 The shot location can then be calculated as the centre of the above contour. The centre of an irregular shape can be calculated with a for loop as follows:
@@ -130,7 +130,7 @@ void ShootingScore::computeShotLocation()
 
 And the following is an example of the calculated shot location:
 
-![shot location](/assets/img/resources/20220620_imgs/shot_location.png){: width="400" }
+![shot location](/assets/img/resources/20220620_imgs/shot_location.webp){: width="400" }
 _Shot Location_
 
 Based on the data extracted above:
